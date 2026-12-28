@@ -461,6 +461,52 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
     footer a { color: var(--gold-soft); font-weight: 600; }
 
+    /* Interactive Lease Readiness Checklist (v3) */
+    .check-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 1rem + 1.8vw, 2.25rem);
+      box-shadow: 0 14px 36px rgba(11, 62, 62, 0.06);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .check-list { display: grid; gap: 0.65rem; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-block-size: 46px;
+      padding: 0.55rem 0.85rem;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .check-item input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--teal); flex: none; }
+
+    .score-box {
+      background: var(--teal-deep);
+      color: #faf7f2;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .score-num { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); font-weight: 700; color: var(--gold-soft); line-height: 1.1; margin: 0; }
+    .score-box progress { inline-size: 100%; block-size: 12px; accent-color: var(--gold-soft); }
+    .score-box p { margin: 0; color: #d6e4e4; font-size: 0.96rem; }
+
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+    .roadmap-step { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--teal); border-radius: var(--radius-md); padding: 1.35rem; }
+    .roadmap-step.now { border-inline-start-color: var(--gold-soft); }
+    .roadmap-tag { font-size: 0.82rem; font-weight: 700; color: var(--gold); display: block; margin-block-end: 0.35rem; }
+    .roadmap-step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
     @media (pointer: coarse) {
       input[type="text"], input[type="email"], textarea, .btn, summary, .tablist button { min-block-size: 52px; }
     }
@@ -616,6 +662,61 @@
       </div>
     </section>
 
+    <section id="checker" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">أداة مجانية · Lease Checker</span>
+          <h2>افحص جاهزية عقد الإيجار قبل التوقيع</h2>
+          <p class="section-intro">علّم على البنود المتفق عليها فعلياً في عقدك لتعرف مستوى الأمان والحماية للطرفين.</p>
+        </div>
+
+        <div class="check-shell" id="lease-checklist">
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" data-label="تحديد المدة وتاريخ البداية والانتهاء" checked> تحديد المدة وتاريخ البداية والانتهاء</label>
+            <label class="check-item"><input type="checkbox" data-label="قيمة الإيجار وموعد السداد الشهري" checked> قيمة الإيجار وموعد السداد الشهري</label>
+            <label class="check-item"><input type="checkbox" data-label="مبلغ التأمين وشروط استرداده"> مبلغ التأمين وشروط استرداده</label>
+            <label class="check-item"><input type="checkbox" data-label="توزيع مسؤولية الصيانة والخدمات"> توزيع مسؤولية الصيانة والخدمات</label>
+            <label class="check-item"><input type="checkbox" data-label="جرد حالة الوحدة والمرافق/العفش"> جرد حالة الوحدة والمرافق / العفش</label>
+            <label class="check-item"><input type="checkbox" data-label="توثيق إيصالات الدفع والتحويلات"> توثيق إيصالات الدفع والتحويلات</label>
+          </div>
+
+          <div class="score-box" aria-live="polite">
+            <span style="font-size:0.88rem; color:#d6e4e4; font-weight:600;">مؤشر جاهزية العقد</span>
+            <p class="score-num" id="lease-score">33%</p>
+            <progress id="lease-meter" max="100" value="33">33%</progress>
+            <p id="lease-tip">ينقصك 4 بنود مهمة — منصة إيجاري تساعدك تنظمها وتوثقها بوضوح.</p>
+            <a href="#waitlist" id="lease-send-btn" class="btn btn-primary" style="background:var(--gold-soft); color:var(--teal-deep);">أضف النواقص لطلب التجربة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">خارطة الطريق</span>
+          <h2>مراحل بناء وإطلاق إيجاري</h2>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-step now">
+            <span class="roadmap-tag">المرحلة 1 · الحالية</span>
+            <h3>الشركاء الأوائل وتطوير المنصة</h3>
+            <p>جمع احتياجات الملاك ومديري الأملاك في القاهرة وبناء تجربة التوثيق والعقود.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="roadmap-tag">المرحلة 2 · القادمة</span>
+            <h3>إطلاق تجريبي محدود</h3>
+            <p>اختبار المنصة مع عدد محدود من الوحدات السكنية لتحسين سهولة الاستخدام.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="roadmap-tag">المرحلة 3 · التوسع</span>
+            <h3>إدارة كاملة للعقود والدفعات</h3>
+            <p>التوسع التدريجي في مناطق القاهرة الكبرى ثم باقي المحافظات.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="faq" class="section section-sand">
       <div class="container">
         <div class="section-head">
@@ -718,5 +819,6 @@
   </footer>
 
   <script src="./shared-form.js?v=2" defer></script>
+  <script src="./demo.js?v=3" defer></script>
 </body>
 </html>
