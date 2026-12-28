@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="إيجاري | EjariApp — منصة PropTech ذكية في مصر تجمع المالك والمستأجر مباشرة بعقود واضحة ودفع منظم وآمن.">
+  <meta property="og:title" content="إيجاري | EjariApp — السكن أوضح.. الثقة أكبر">
+  <meta property="og:description" content="منصة التكنولوجيا العقارية لإيجار سكني واضح وآمن في مصر يحفظ حقوق المالك والمستأجر.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m7moud2.github.io/ejariapp-egypt/">
+  <meta property="og:image" content="https://m7moud2.github.io/ejariapp-egypt/assets/ejari-banner.jpg">
+  <title>إيجاري | EjariApp — منصة الإيجار العقاري الذكية في مصر</title>
+  <style>
+    :root {
+      --bg: #f5f0e6;
+      --bg-deep: #ece4d5;
+      --surface: #fffdf8;
+      --ink: #122626;
+      --teal: #0f4c4c;
+      --teal-hover: #0a3636;
+      --gold: #8c6a10;
+      --muted: #3d5252;
+      --border: #c9c1b2;
+      --error-bg: #fef2f2;
+      --error-ink: #991b1b;
+      --error-border: #dc2626;
+      --ok-border: #15803d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      min-block-size: 100dvh;
+      text-align: start;
+    }
+
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, 72rem);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      padding-block: 1rem;
+      border-block-end: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      display: inline-block;
+      min-block-size: 44px;
+    }
+
+    nav a:hover { background: rgba(15, 76, 76, 0.08); }
+
+    :where(a, button, input, select, textarea, summary):focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.8rem;
+      border: 1px solid rgba(140, 106, 16, 0.4);
+      border-radius: 999px;
+      background: var(--surface);
+      margin-block-end: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 1.2rem + 2.7vw, 3.2rem);
+      line-height: 1.2;
+      margin: 0 0 1rem;
+      color: var(--teal);
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 1.05rem + 1.3vw, 2.1rem);
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+      color: var(--teal);
+      text-wrap: balance;
+    }
+
+    h3 { font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--teal); }
+    p, li { text-wrap: pretty; max-inline-size: 62ch; }
+
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1rem; }
+    .status-note { font-size: 0.92rem; color: var(--gold); font-weight: 600; margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 48px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.65rem;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-secondary { background: transparent; color: var(--teal); border-color: var(--teal); }
+    .btn-secondary:hover { background: rgba(15, 76, 76, 0.08); }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
+
+    .hero-visual img {
+      inline-size: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 1.1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(15, 76, 76, 0.14);
+    }
+
+    section {
+      padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem);
+      border-block-start: 1px solid rgba(15, 76, 76, 0.12);
+    }
+
+    .section-intro { color: var(--muted); margin: 0 0 1.5rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 1.5rem;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+    .card ul { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.45rem; color: var(--muted); }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .dual-card {
+      background: var(--surface);
+      border: 2px solid var(--teal);
+      border-radius: 1rem;
+      padding: 1.65rem;
+    }
+
+    .dual-card.alt { border-color: var(--gold); }
+    .dual-card ul { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.5rem; color: var(--muted); }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 800;
+      margin-block-end: 0.85rem;
+    }
+
+    .faq-list { display: grid; gap: 0.85rem; max-inline-size: 52rem; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.35rem 1.2rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-block-size: 48px;
+      display: flex;
+      align-items: center;
+      color: var(--teal);
+    }
+
+    details p { margin: 0 0 1rem; color: var(--muted); }
+
+    .form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+      max-inline-size: 44rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.3rem;
+      margin-block-end: 1.35rem;
+    }
+
+    label, legend { font-weight: 700; color: var(--ink); }
+    .hint { color: var(--muted); font-size: 0.9rem; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 2px solid #767067;
+      background: #ffffff;
+      color: var(--ink);
+      inline-size: 100%;
+    }
+
+    textarea { resize: vertical; min-block-size: 6rem; }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      margin: 0 0 1.35rem;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-block-size: 44px;
+    }
+
+    .radio-row input[type="radio"] {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      accent-color: var(--teal);
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--error-ink);
+      font-size: 0.9rem;
+      margin-block-start: 0.25rem;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    :is(:user-valid, .user-valid-fallback) { border-color: var(--ok-border); }
+
+    .form-status {
+      margin-block-start: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: var(--bg);
+      border: 2px solid var(--teal);
+    }
+
+    .status-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
+
+    .hp-field {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 0.95rem;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-block-start: 0.5rem; }
+    footer a { color: var(--teal); }
+
+    @media (pointer: coarse) {
+      input[type="text"], input[type="email"], input[type="tel"], select, textarea, .btn, summary {
+        min-block-size: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">تخطي إلى المحتوى الرئيسي</a>
+
+  <header>
+    <div class="container header-bar">
+      <a class="brand" href="#top">إيجاري | <span lang="en">EjariApp</span></a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul>
+          <li><a href="#problem">المشكلة</a></li>
+          <li><a href="#sides">للمالك والمستأجر</a></li>
+          <li><a href="#how">كيف يعمل</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+          <li><a href="#waitlist">انضم الآن</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" lang="en">PropTech · Smart Residential Leasing</span>
+        <h1 id="main-heading" tabindex="-1">السكن أوضح.. الثقة أكبر</h1>
+        <p class="lead">
+          <strong>إيجاري (<span lang="en">EjariApp</span>)</strong> منصة تكنولوجيا عقارية ذكية في مصر تجمع المالك والمستأجر مباشرة بعقود واضحة تحفظ حقوق الطرفين، ودفع منظم وآمن بعيداً عن الوسطاء والعشوائية.
+        </p>
+        <div class="cta-row">
+          <a href="#waitlist" class="btn btn-primary">سجّل في التجربة المبكرة</a>
+          <a href="#sides" class="btn btn-secondary">اكتشف كيف تخدمك المنصة</a>
+        </div>
+        <p class="status-note">الحالة الحالية: قيد التجهيز والتطوير المبكر — نرحّب بملاك العقارات وشركات إدارة الأملاك في القاهرة</p>
+      </div>
+      <div class="hero-visual">
+        <img src="./assets/ejari-post-visual.jpg" alt="عرض لهاتف ذكي يظهر وحدة سكنية موثقة ومفتاح شقة على مكتب هادئ">
+      </div>
+    </section>
+
+    <section id="problem">
+      <h2>لماذا يعاني الإيجار السكني من القلق والتعقيد؟</h2>
+      <p class="section-intro">صُمّمت إيجاري لحل ثلاث مشكلات متكررة يواجهها المالك والمستأجر كل يوم.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>تعدد الوسطاء وتفاوت الأسعار</h3>
+          <p>نفس الوحدة قد تُعرض بأسعار وشروط مختلفة عند أكثر من وسيط، مما يضيع الوقت ويضعف الثقة.</p>
+        </article>
+        <article class="card">
+          <h3>عقود غير واضحة للطرفين</h3>
+          <p>غياب الصياغة المنظمة والتوثيق الواضح لبنود الإيجار والصيانة والتأمين يولّد خلافات يمكن تجنبها.</p>
+        </article>
+        <article class="card">
+          <h3>متابعة يدوية مرهقة للدفعات</h3>
+          <p>التحصيل غير المنتظم وغياب سجل موحّد للمدفوعات والإيصالات يرهق المالك ومدير الأملاك.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sides">
+      <h2>حل متوازن يخدم طرفَي العلاقة الإيجارية</h2>
+      <p class="section-intro">الثقة لا تُبنى لخدمة طرف على حساب الآخر — إيجاري تصمم رحلة عادلة وواضحة للجميع.</p>
+      <div class="split-grid">
+        <article class="dual-card">
+          <h3>للمالك ومكاتب إدارة الأملاك</h3>
+          <ul>
+            <li>فلترة وتوثيق بيانات المستأجرين لتقليل مخاطر التأجير.</li>
+            <li>سجل منظم لكل وحدة سكنية وحالة العقد والمدفوعات.</li>
+            <li>تقليل الوقت الضائع في الاتصالات العشوائية والمعاينات غير الجادة.</li>
+            <li>حفظ الحقوق المالية والقانونية ببنود واضحة من اليوم الأول.</li>
+          </ul>
+        </article>
+        <article class="dual-card alt">
+          <h3>للمستأجر الباحث عن سكن</h3>
+          <ul>
+            <li>تفاصيل حقيقية للوحدة وسعر شفاف بدون مفاجآت في المكالمات.</li>
+            <li>تواصل مباشر وموثوق مع المالك لتقليل اللف والدوران.</li>
+            <li>خطوات حجز وتعاقد واضحة ومريحة تحفظ مبلغ التأمين.</li>
+            <li>توثيق منظم للإيجار يمنحك بداية سكن هادئة ومستقرة.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>كيف تعمل منصة إيجاري؟</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">1</div>
+          <h3>عرض موثّق</h3>
+          <p>إضافة بيانات الوحدة بوضوح: المنطقة، السعر، المواصفات، وشروط الإيجار.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">2</div>
+          <h3>تواصل مباشر</h3>
+          <p>وصول المستأجر الجاد للمالك مباشرة وتنظيم المعاينة بوضوح.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">3</div>
+          <h3>عقد واضح</h3>
+          <p>مراجعة شروط التعاقد وتوثيق حقوق المالك والمستأجر قبل التسليم.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">4</div>
+          <h3>دفعات منظمة</h3>
+          <p>متابعة شهرية منظمة وسجل كامل للإيجار والإيصالات من مكان واحد.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>أسئلة شائعة</h2>
+      <div class="faq-list">
+        <details>
+          <summary>هل إيجاري متاحة للتجربة الآن؟</summary>
+          <p>المنصة حالياً في مرحلة التجهيز والتطوير المبكر، ونبني قائمة الشركاء والمستخدمين الأوائل في القاهرة لأخذ ملاحظاتهم وتوفير أولوية الانضمام.</p>
+        </details>
+        <details>
+          <summary>هل يمكن لمكاتب التسويق وإدارة الأملاك الشراكة مع المنصة؟</summary>
+          <p>نعم، نرحّب بشركات إدارة الأملاك والمكاتب الجادة الراغبة في تنظيم عملية الإيجار وتقليل الخلافات وتوثيق وحداتها بشكل احترافي.</p>
+        </details>
+        <details>
+          <summary>ما المدن المستهدفة عند الإطلاق؟</summary>
+          <p>نبدأ بالتركيز على مناطق مختارة داخل القاهرة الكبرى لضمان جودة الوحدات والتجربة قبل التوسع لباقي المحافظات.</p>
+        </details>
+        <details>
+          <summary>هل توجد رسوم للتسجيل في قائمة الانتظار؟</summary>
+          <p>التسجيل في قائمة التجربة المبكرة مجاني بالكامل وبدون أي التزام مالي.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="waitlist">
+      <div class="form-wrap">
+        <h2 id="waitlist-heading">انضم لقائمة الشركاء والمستخدمين الأوائل</h2>
+        <p class="hint">اختر صفتك وسنتواصل معك عند فتح التجربة المبكرة أو لمناقشة الشراكة مع مكتبك العقاري.</p>
+
+        <form action="mailto:m7moud3bdelkawy@gmail.com" method="POST" enctype="text/plain" aria-labelledby="waitlist-heading"
+              data-waitlist-form data-brand="EjariApp" data-recipient="m7moud3bdelkawy@gmail.com"
+              data-linkedin="https://www.linkedin.com/company/%E2%80%8E%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A-ejariapp/" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="ej-hp">لا تملأ هذا الحقل</label>
+            <input type="text" id="ej-hp" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <fieldset>
+            <legend>أرغب في التسجيل بصفتي:</legend>
+            <div class="radio-row">
+              <input type="radio" id="ej-owner" name="role" value="مالك عقار / مستثمر" checked>
+              <label for="ej-owner">مالك عقار أو مستثمر عقاري</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="ej-tenant" name="role" value="مستأجر يبحث عن سكن">
+              <label for="ej-tenant">مستأجر يبحث عن سكن</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="ej-agency" name="role" value="شركة إدارة أملاك / مكتب عقاري">
+              <label for="ej-agency">شركة إدارة أملاك أو مكتب عقاري</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="ej-name">الاسم الكامل <span aria-hidden="true">*</span></label>
+            <input type="text" id="ej-name" name="name" required autocomplete="name" enterkeyhint="next" data-error="ej-name-err">
+            <div id="ej-name-err" class="error-msg">
+              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال اسمك الكامل.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ej-email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
+            <span id="ej-email-hint" class="hint">مثال: name@example.com</span>
+            <input type="email" id="ej-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="ej-email-hint" data-error="ej-email-err">
+            <div id="ej-email-err" class="error-msg">
+              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال بريد إلكتروني صحيح بصيغة name@example.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ej-city">المنطقة / المدينة وعدد الوحدات (اختياري)</label>
+            <textarea id="ej-city" name="details" maxlength="400"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">تأكيد التسجيل</button>
+
+          <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>إيجاري | EjariApp</strong> — السكن أوضح.. الثقة أكبر — القاهرة، مصر · 2026</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/company/%E2%80%8E%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A-ejariapp/" target="_blank" rel="noopener noreferrer">صفحة LinkedIn</a>
+        <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./shared-form.js" defer></script>
+</body>
+</html>
