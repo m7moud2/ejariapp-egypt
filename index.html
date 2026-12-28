@@ -9,6 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://m7moud2.github.io/ejariapp-egypt/">
   <meta property="og:image" content="https://m7moud2.github.io/ejariapp-egypt/assets/ejari-banner.jpg">
+  <link rel="icon" type="image/jpeg" href="./assets/ejari-logo.jpg">
   <title>إيجاري | EjariApp — منصة الإيجار العقاري الذكية في مصر</title>
   <style>
     :root {
@@ -92,10 +93,21 @@
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       color: var(--teal);
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
+    }
+
+    .brand img {
+      inline-size: 2.65rem;
+      block-size: 2.65rem;
+      border-radius: 0.65rem;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
     }
 
     nav ul {
@@ -262,10 +274,18 @@
       cursor: pointer;
       font-weight: 700;
       min-block-size: 48px;
+      padding-block: 0.65rem;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      list-style: none;
       color: var(--teal);
     }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.35rem; font-weight: 700; line-height: 1; }
+    details[open] summary::after { content: "−"; }
 
     details p { margin: 0 0 1rem; color: var(--muted); }
 
@@ -382,7 +402,10 @@
 
   <header>
     <div class="container header-bar">
-      <a class="brand" href="#top">إيجاري | <span lang="en">EjariApp</span></a>
+      <a class="brand" href="#top">
+        <img src="./assets/ejari-logo.jpg" alt="شعار إيجاري">
+        <span>إيجاري | <span lang="en">EjariApp</span></span>
+      </a>
       <nav aria-label="التنقل الرئيسي">
         <ul>
           <li><a href="#problem">المشكلة</a></li>
