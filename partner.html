@@ -170,8 +170,9 @@
     .contact-box h2 { margin: 0; color: var(--gold-soft); border-inline-start-color: var(--gold-soft); }
     .contact-box p, .contact-box li { color: #e2ecec; margin: 0; font-size: 0.94rem; }
     .contact-box a { color: #f6e08a; overflow-wrap: anywhere; }
+    .contact-box a.btn-gold { background: var(--gold-soft); color: var(--teal-dark); border-color: var(--gold-soft); }
+    .contact-box a.btn-gold:hover { background: #c59f2a; text-decoration: none; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 0.25rem; }
-    .btn-gold { background: var(--gold-soft); color: var(--teal-dark); border-color: var(--gold-soft); }
 
     .compare-tbl { inline-size: 100%; border-collapse: collapse; margin-block: 0.75rem; font-size: 0.9rem; }
     .compare-tbl th, .compare-tbl td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: start; vertical-align: top; }
@@ -183,6 +184,10 @@
       inset-inline-start: 1rem;
       z-index: 50;
       box-shadow: 0 10px 24px rgba(11, 62, 62, 0.25);
+    }
+
+    @media (max-width: 700px) {
+      .fab-print { display: none; }
     }
 
     @page { size: A4 portrait; margin: 10mm; }
