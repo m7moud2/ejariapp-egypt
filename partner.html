@@ -3,30 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ملف الشراكة المبكرة لمنصة إيجاري | EjariApp — منصة الإيجار العقاري الذكية في مصر.">
   <title>إيجاري | EjariApp — ملف الشراكة المبكرة (One-Pager)</title>
   <link rel="icon" type="image/jpeg" href="./assets/ejari-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --ivory:#faf7f2; --surface:#fff; --teal:#0b3e3e; --gold:#9a7214; --ink:#172b2b; --muted:#445a5a; --border:#e2dacb; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; background:var(--ivory); color:var(--ink); line-height:1.65; padding:1.5rem 1rem; }
-    .toolbar { max-inline-size:52rem; margin:0 auto 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
-    .btn { font:inherit; font-weight:700; min-block-size:44px; padding:0.55rem 1.15rem; border-radius:0.6rem; border:1px solid var(--teal); color:var(--teal); background:#fff; text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; }
-    .btn-primary { background:var(--teal); color:#fff; }
-    .sheet { max-inline-size:52rem; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:clamp(1.75rem, 3vw, 3rem); box-shadow:0 18px 40px rgba(11,62,62,0.08); }
-    .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-block-end:2px solid var(--teal); padding-block-end:1.1rem; margin-block-end:1.5rem; }
-    .brand { display:flex; align-items:center; gap:0.85rem; }
-    .brand img { inline-size:3rem; block-size:3rem; border-radius:0.65rem; aspect-ratio:1/1; object-fit:cover; }
-    h1 { margin:0; font-size:1.55rem; color:var(--teal); }
-    h2 { margin:1.35rem 0 0.5rem; font-size:1.15rem; color:var(--teal); }
-    p, li { margin:0 0 0.5rem; color:var(--muted); max-inline-size:66ch; }
-    ul { margin:0; padding-inline-start:1.25rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-block:1rem; }
-    .box { background:var(--ivory); border:1px solid var(--border); border-radius:0.75rem; padding:1rem; }
-    .box strong { color:var(--teal); display:block; margin-block-end:0.35rem; }
-    @media print { .toolbar { display:none; } body { padding:0; background:#fff; } .sheet { border:0; box-shadow:none; } }
+    :root {
+      --ivory: #faf7f2;
+      --surface: #ffffff;
+      --teal: #0b3e3e;
+      --teal-dark: #072c2c;
+      --gold: #9a7214;
+      --gold-soft: #d4af37;
+      --ink: #172b2b;
+      --muted: #445a5a;
+      --border: #dfd6c6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 1.5rem 1rem;
+    }
+
+    a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :where(a, button):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .toolbar {
+      max-inline-size: 54rem;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      min-block-size: 44px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 0.6rem;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      background: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { background: rgba(11, 62, 62, 0.06); text-decoration: none; }
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+
+    .sheet {
+      max-inline-size: 54rem;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      padding: clamp(1.5rem, 3vw, 2.75rem);
+      box-shadow: 0 18px 42px rgba(11, 62, 62, 0.08);
+    }
+
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-block-end: 2px solid var(--teal);
+      padding-block-end: 1.1rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand img { inline-size: 3.1rem; block-size: 3.1rem; border-radius: 0.7rem; aspect-ratio: 1 / 1; object-fit: cover; }
+
+    h1 { margin: 0; font-size: 1.5rem; color: var(--teal); line-height: 1.25; }
+    h2 { margin: 1.25rem 0 0.55rem; font-size: 1.12rem; color: var(--teal); border-inline-start: 3px solid var(--gold-soft); padding-inline-start: 0.65rem; }
+    p, li { margin: 0 0 0.45rem; color: var(--muted); font-size: 0.96rem; max-inline-size: 66ch; }
+    ul { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.35rem; }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1.35rem;
+      align-items: center;
+      margin-block-end: 1rem;
+    }
+
+    .hero-split img {
+      inline-size: 100%;
+      max-inline-size: 15.5rem;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      justify-self: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      gap: 0.9rem;
+      margin-block: 0.75rem;
+    }
+
+    .box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .box strong { color: var(--teal); display: block; margin-block-end: 0.3rem; }
+    .box p { margin: 0; font-size: 0.92rem; }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+      gap: 0.85rem;
+      margin-block: 0.65rem;
+    }
+
+    .step-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-block-start: 3px solid var(--teal);
+      border-radius: 0.7rem;
+      padding: 0.85rem;
+    }
+
+    .step-item strong { color: var(--teal); display: block; margin-block-end: 0.2rem; font-size: 0.95rem; }
+    .step-item p { margin: 0; font-size: 0.88rem; }
+
+    .contact-box {
+      margin-block-start: 1.35rem;
+      background: var(--teal);
+      color: #faf7f2;
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.35rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .contact-box h2 { margin: 0; color: var(--gold-soft); border-inline-start-color: var(--gold-soft); }
+    .contact-box p, .contact-box li { color: #e2ecec; margin: 0; font-size: 0.94rem; }
+    .contact-box a { color: #f6e08a; overflow-wrap: anywhere; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 0.25rem; }
+    .btn-gold { background: var(--gold-soft); color: var(--teal-dark); border-color: var(--gold-soft); }
+
+    @page { size: A4 portrait; margin: 10mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .toolbar, .screen-only { display: none !important; }
+      body { padding: 0; background: #ffffff !important; }
+      .sheet { border: 0; box-shadow: none; padding: 0; max-inline-size: 100%; }
+      .box, .step-item, .hero-split, .contact-box { break-inside: avoid; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -34,6 +180,7 @@
     <a class="btn" href="./index.html">العودة للموقع</a>
     <button type="button" class="btn btn-primary" id="print-btn">حفظ كـ PDF / طباعة</button>
   </div>
+
   <main class="sheet">
     <div class="head">
       <div class="brand">
@@ -46,13 +193,19 @@
       <p style="margin:0; font-weight:700; color:var(--teal);">السكن أوضح.. الثقة أكبر</p>
     </div>
 
-    <h2>المشكلة التي نعالجها</h2>
-    <p>تواجه مكاتب إدارة الأملاك والملاك يومياً تحديات متكررة: تعدد الوسطاء، تفاوت الأسعار لنفس الوحدة، عقود غير واضحة تثير الخلافات، ومتابعة يدوية مرهقة للدفعات الشهرية والإيصالات.</p>
+    <div class="hero-split">
+      <div>
+        <h2 style="margin-block-start:0;">المشكلة التي نعالجها</h2>
+        <p>تواجه مكاتب إدارة الأملاك والملاك يومياً تحديات متكررة: تعدد الوسطاء، تفاوت الأسعار لنفس الوحدة، عقود غير واضحة تثير الخلافات، ومتابعة يدوية مرهقة للدفعات الشهرية والإيصالات.</p>
+        <p style="margin-block-start:0.5rem;">تُبنى <strong>إيجاري (EjariApp)</strong> كمنصة <span lang="en">PropTech</span> مصرية تنظّم رحلة الإيجار السكني بوضوح يحفظ حقوق المالك والمستأجر بالتساوي.</p>
+      </div>
+      <img src="./assets/ejari-post-visual.jpg" alt="معاينة تطبيق إيجاري لعرض شقة موثقة مع مفتاح">
+    </div>
 
     <div class="grid">
       <div class="box">
         <strong>للمالك ومدير الأملاك</strong>
-        <p>توثيق بيانات المستأجرين، تنظيم العقود، وتقليل الاتصالات والمعاينات غير الجادة.</p>
+        <p>توثيق بيانات المستأجرين، تنظيم بنود العقد، وتقليل الاتصالات والمعاينات غير الجادة.</p>
       </div>
       <div class="box">
         <strong>للمستأجر</strong>
@@ -60,20 +213,49 @@
       </div>
     </div>
 
-    <h2>مزايا الانضمام كشريك مبكر (Early Partner)</h2>
-    <ul>
-      <li>أولوية تجربة المنصة مجاناً خلال المرحلة التجريبية الأولى في القاهرة.</li>
-      <li>فرصة مشاركة الملاحظات الفعلية من السوق لتصميم مزايا تخدم مكتبك مباشرة.</li>
-      <li>ملف وحدة وعقد منظم يرفع ثقة العملاء ويقلل الخلافات التشغيلية.</li>
-    </ul>
+    <h2>شروط الشراكة المبكرة ببساطة (بدون التزام مالي)</h2>
+    <div class="grid">
+      <div class="box">
+        <strong>ماذا تحصل عليه من إيجاري؟</strong>
+        <p>أولوية تجربة المنصة مجاناً في المرحلة التجريبية بالقاهرة، ومزايا تُصمَّم وفق احتياجات مكتبك الفعلية.</p>
+      </div>
+      <div class="box">
+        <strong>ماذا نحتاج منك كشريك مبكر؟</strong>
+        <p>ترشيح عدد تجريبي بسيط من الوحدات (بدون حصرية) ومشاركة ملاحظات عملية سريعة لتحسين التجربة.</p>
+      </div>
+    </div>
 
-    <h2>التواصل والانضمام</h2>
-    <ul>
-      <li><strong>الموقع الرسمي وفحص جاهزية العقد:</strong> <a href="https://m7moud2.github.io/ejariapp-egypt/">m7moud2.github.io/ejariapp-egypt</a></li>
-      <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/company/%E2%80%8E%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A-ejariapp/">إيجاري-EjariApp</a></li>
-      <li><strong>البريد:</strong> <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a></li>
-    </ul>
+    <h2>كيف تبدأ خلال 3 خطوات</h2>
+    <div class="steps-row">
+      <div class="step-item">
+        <strong>1 · تواصل سريع</strong>
+        <p>مراسلة عبر واتساب أو نموذج الموقع لتحديد نوع الوحدات والمناطق.</p>
+      </div>
+      <div class="step-item">
+        <strong>2 · تجهيز تجريبي</strong>
+        <p>مراجعة قائمة فحص العقد والبيانات المطلوبة لعرض الوحدات بوضوح.</p>
+      </div>
+      <div class="step-item">
+        <strong>3 · متابعة وتحسين</strong>
+        <p>أولوية التفعيل في الإطلاق التجريبي بالقاهرة وتطوير مستمر حسب ملاحظاتك.</p>
+      </div>
+    </div>
+
+    <section class="contact-box">
+      <h2>التواصل والانضمام</h2>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.35rem;">
+        <li>واتساب / هاتف: <a href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer" dir="ltr">+20 106 981 3210</a></li>
+        <li>البريد الإلكتروني: <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a></li>
+        <li>الموقع وأداة فحص العقد: <a href="https://m7moud2.github.io/ejariapp-egypt/#checker">m7moud2.github.io/ejariapp-egypt/#checker</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/company/%E2%80%8E%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D9%8A-ejariapp/" target="_blank" rel="noopener noreferrer">صفحة إيجاري-EjariApp على LinkedIn</a></li>
+      </ul>
+      <div class="cta-row screen-only">
+        <a class="btn btn-gold" href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer">راسلنا على WhatsApp</a>
+        <a class="btn" href="./index.html#waitlist" style="background:transparent; color:#faf7f2; border-color:#f6e08a;">التسجيل في قائمة الانتظار</a>
+      </div>
+    </section>
   </main>
-  <script src="./print.js?v=1" defer></script>
+
+  <script src="./print.js?v=2" defer></script>
 </body>
 </html>
